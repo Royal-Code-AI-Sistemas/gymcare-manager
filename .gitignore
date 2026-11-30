@@ -8,3 +8,6 @@ npm-debug.log*
 coverage/
 .storybook/output/
 storybook-static/
+
+# Artefato de release gerado por `npm pack` (publicado no GitHub Releases, não versionado).
+*.tgz

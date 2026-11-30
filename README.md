@@ -122,3 +122,29 @@ da versão atual (1.4.0 → 1.4.1 → 1.4.2 → …) — não pular para minor/m
 A próxima versão a publicar é **1.4.3**.
 
 O entrypoint `panel` entrou na **1.4.2** com a linguagem da área do aluno.
+
+### Publicando uma versão
+
+O consumo é pelo **tarball do release**, não pelo repositório git: o build do Academy roda em uma
+imagem `node:alpine` sem `git`, então uma dependência `git+ssh://` quebra o `npm ci` com
+`spawn git ENOENT`. O tarball é baixado como arquivo por https, com `integrity` no lock — funciona
+em qualquer build, sem chave SSH.
+
+```bash
+# 1. versão no package.json + dist/ commitado (política de versionamento acima)
+npm run build && git add -A && git commit -m "vX.Y.Z: ..."
+git tag -a vX.Y.Z -m "vX.Y.Z: ..."
+git push origin <branch> && git push origin vX.Y.Z
+
+# 2. artefato que os consumidores instalam
+npm pack
+gh release create vX.Y.Z gymcare-ui-X.Y.Z.tgz --title "vX.Y.Z — ..." --notes "..."
+```
+
+No consumidor:
+
+```json
+"@gymcare/ui": "https://github.com/Royal-Code-AI-Sistemas/gymcare-manager/releases/download/vX.Y.Z/gymcare-ui-X.Y.Z.tgz"
+```
+
+O `dist/` continua versionado para quem quiser ler o build; o release é o que o npm baixa.
