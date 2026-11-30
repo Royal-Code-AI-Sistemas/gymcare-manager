@@ -12,14 +12,21 @@ export default defineConfig({
     dts({
       tsconfigPath: './tsconfig.json',
       insertTypesEntry: true,
-      rollupTypes: true,
+      // rollupTypes nao suporta multiplos entries: com dois entrypoints o dts precisa emitir
+      // um .d.ts por modulo, e o dist/panel.d.ts e gerado pelo propio insertTypesEntry.
+      rollupTypes: false,
     }),
   ],
   build: {
     lib: {
-      entry: resolve(dirname, 'src/index.ts'),
+      // Dois entrypoints: o raiz (primitivas genericas, graficos, tabelas) e `panel` (o design
+      // system dos paineis). Sao contratos diferentes; ver o cabecalho de src/panel/index.ts.
+      entry: {
+        index: resolve(dirname, 'src/index.ts'),
+        panel: resolve(dirname, 'src/panel.ts'),
+      },
       formats: ['es', 'cjs'],
-      fileName: (format) => (format === 'es' ? 'index.js' : 'index.cjs'),
+      fileName: (format, entryName) => `${entryName}.${format === 'es' ? 'js' : 'cjs'}`,
     },
     rollupOptions: {
       external: [

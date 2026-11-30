@@ -1,0 +1,255 @@
+/*
+| O design system dos paineis — a paleta e os estados interativos.
+|
+| A FONTE E A AREA DO ALUNO (`/inicio`, `/cursos`, `/perfil` do Academy), nao o painel de
+| conteudo. Foi uma correcao de rumo: a primeira versao deste arquivo copiou a linguagem do /cms
+| (sidebar preta, lima sobre preto, cards retos com borda cinza) e ela nao e a linguagem do
+| produto — e uma tela interna antiga. O aluno ve roxo #5e28ae, lavanda, cards arredondados com
+| sombra macia e pilulas; e isso que os paineis passam a falar.
+|
+| Os valores sao os MESMOS de `resources/css/app.css` do Academy (bloco `[data-lp]`), amostrados
+| das telas: roxo de acao, lima de destaque, lavanda de preenchimento, bordas #E7DFF0/#EEE8F4 e
+| o cinza #F6F6F6 de fundo. Nada foi inventado; o que mudou foi sair do app.css e virar lib.
+|
+| O prefixo `gc-` fica. Os nomes ANTIGOS (gc-lime, gc-azul, gc-linha, gc-preto-*) continuam
+| existindo como apelidos apontando para os valores novos — e o que permite migrar tela por tela
+| sem uma bandeira de "design antigo" no meio do caminho.
+|
+| DUAS FONTES, UM VALOR: quem altera um lado altera o outro. Os mesmos valores existem em
+| src/panel/design/tokens.ts para quem precisa da cor como valor de JS (canvas, SVG, grafico).
+*/
+@theme {
+  /* ------------------------------------------------------------------ acao */
+  /* Acao principal do painel. Era o lima sobre preto; agora e o roxo do aluno. */
+  --color-gc-roxo: #5e28ae;
+  --color-gc-roxo-escuro: #4b1b91;
+  --color-gc-roxo-claro: #7a4cc4;
+  /* hover do botao de acao (ver .gc-btn-primary) */
+  --color-gc-roxo-hover: #4b1b91;
+
+  /* Destaque. NAO e cor de texto sobre branco: use gc-lima-ink por cima. */
+  --color-gc-lima: #c3f526;
+  --color-gc-lima-hover: #b0e015;
+  --color-gc-lima-ink: #14210a;
+
+  /* ---------------------------------------------------- superficies e texto */
+  /* fundo da pagina do painel (o mesmo do /inicio) */
+  --color-gc-fundo: #f6f6f6;
+  /* preenchimento de destaque: chip, tile, item ativo da nav */
+  --color-gc-lavanda: #f5f4fe;
+  /* linha mais forte: trilho de progresso, borda de tile */
+  --color-gc-lavanda-2: #dfd8fc;
+  /* borda de card e de campo em repouso */
+  --color-gc-borda: #e7dff0;
+  /* borda interna, divisor de lista */
+  --color-gc-borda-suave: #eee8f4;
+  /* titulo e texto forte */
+  --color-gc-ink: #101014;
+  /* texto de corpo */
+  --color-gc-texto: #5d5d5d;
+  /* rotulo, texto de apoio — a escada de roxo acinzentado do design */
+  --color-gc-texto-medio: #6b5b86;
+  --color-gc-texto-suave: #756583;
+  --color-gc-texto-fraco: #81748e;
+  --color-gc-texto-fraco-2: #867b91;
+  /* trilho neutro, avatar, pill inativa */
+  --color-gc-cinza: #eee8f4;
+
+  /* ------------------------------------------------------------ estado */
+  /* sucesso / publicado. PREENCHIMENTO, nao texto. */
+  --color-gc-verde: #06e785;
+  --color-gc-verde-ink: #00301b;
+  /* familia da conquista (skill, badge, certificado) */
+  --color-gc-roxo-conquista: #8142e5;
+  --color-gc-roxo-conquista-bg: #faf7ff;
+  --color-gc-roxo-conquista-linha: #e3d5fa;
+  /* erro de sistema */
+  --color-gc-erro: #b42318;
+  --color-gc-erro-bg: #fde2e1;
+  --color-gc-erro-linha: #f8c9c6;
+  /* aviso */
+  --color-gc-alerta-bg: #fff3c4;
+  --color-gc-alerta-linha: #f0c94a;
+  --color-gc-alerta-ink: #6b4e00;
+
+  /* ------------------------------------------------------------------------
+  | APELIDOS DA PRIMEIRA VERSAO (linguagem do /cms).
+  |
+  | Nao sao tokens novos: sao os nomes que as telas ja usavam, reapontados para a paleta do
+  | aluno. Existirem e o que permite migrar sem parar o produto — e o comentario existe para
+  | ninguem achar que `gc-azul` e azul.
+  ------------------------------------------------------------------------ */
+  /* nome em ingles do destaque: o CMS o usa (`text-gc-lime`, `hover:bg-gc-lime-hover`) e o
+     certificado impresso tambem. Mesmo valor de `gc-lima`. */
+  --color-gc-lime: #c3f526;
+  --color-gc-lime-hover: #b0e015;
+  --color-gc-azul: #5e28ae;
+  --color-gc-azul-hover: #4b1b91;
+  --color-gc-azul-suave: #e7dff0;
+  --color-gc-linha: #e7dff0;
+  --color-gc-linha-150: #eee8f4;
+  --color-gc-linha-200: #e7dff0;
+  --color-gc-linha-300: #dfd8fc;
+  --color-gc-linha-400: #dfd8fc;
+  --color-gc-linha-500: #cfc3e6;
+  --color-gc-linha-600: #b9aed6;
+  --color-gc-fundo-tabela: #faf8fe;
+  --color-gc-fundo-suave: #faf8fe;
+  --color-gc-fundo-200: #f5f4fe;
+  --color-gc-fundo-300: #f6f6f6;
+  --color-gc-hachura: #f1ecf9;
+  --color-gc-linha-escura: #333333;
+  --color-gc-preto-150: #1c1c1f;
+  --color-gc-preto-200: #101014;
+  --color-gc-preto-300: #2a2a2e;
+  --color-gc-erro-escuro: #8f2a20;
+}
+
+/*
+| Sombra de card. O design usa duas: a do menu (0 16px 22px / 7%) e a do card em hover
+| (0 8px 24px em roxo / 8%). Nao viram token de cor porque sombra nao e cor — sao duas
+| utilities nomeadas aqui para nao aparecerem escritas a mao em cada tela.
+*/
+@utility gc-sombra-card {
+  box-shadow: 0 16px 22px rgb(0 0 0 / 0.07);
+}
+
+@utility gc-sombra-hover {
+  box-shadow: 0 8px 24px rgb(94 41 176 / 0.08);
+}
+
+@keyframes gcpulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes gcspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+| Os estados interativos.
+|
+| O design descreve hover/focus em atributos proprios (`style-hover`, `style-focus`) que nao
+| existem em HTML de verdade. As classes abaixo sao a traducao, uma por comportamento — e
+| existem porque pseudo-estado nao cabe em inline style, que e como os valores estaticos do
+| mockup sao portados.
+*/
+
+/* acao principal: roxo escurece no hover */
+.gc-btn-primary:hover {
+  background: #4b1b91 !important;
+}
+
+/* pilula preta com circulo lima (o CTA do heroi do /inicio) */
+.gc-btn-dark:hover {
+  background: #1c1c1f !important;
+}
+
+/* secundario branco: ganha a lavanda do design no hover */
+.gc-btn-white:hover {
+  background: #f5f4fe !important;
+  border-color: #5e28ae !important;
+}
+
+/* destrutivo em repouso discreto: vira preto/lima no hover */
+.gc-btn-danger:hover {
+  background: #101014 !important;
+  border-color: #101014 !important;
+  color: #c3f526 !important;
+}
+
+/* linha de tabela clicavel */
+.gc-row:hover {
+  background: #faf8fe !important;
+}
+
+/* item de navegacao (sidebar branca) */
+.gc-nav-item:hover {
+  background: #f5f4fe !important;
+}
+
+/* campo em foco: a borda fica roxa, sem anel */
+.gc-focus-roxo:focus {
+  outline: none !important;
+  border-color: #5e28ae !important;
+}
+
+.gc-focus-none:focus {
+  outline: none !important;
+}
+
+/* cartao selecionavel */
+.gc-pick:hover {
+  border-color: #5e28ae !important;
+}
+
+/* texto discreto que escurece no hover ("Excluir" de linha) */
+.gc-muted-to-dark:hover {
+  color: #101014 !important;
+}
+
+/* acoes secundarias invisiveis em repouso, visiveis no hover da linha */
+.gc-hover-actions {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.gc-hover-actions:focus-within,
+tr:hover .gc-hover-actions,
+.gc-module-head:hover .gc-hover-actions {
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------------------
+| APELIDOS DAS CLASSES DE ESTADO (linguagem do /cms).
+|
+| Estas classes nasceram no painel de conteudo e estao escritas nas telas dele. Com o design do
+| aluno virando a fonte, os nomes novos (.gc-btn-primary, .gc-focus-roxo) passaram a ser os
+| corretos — mas renomear 14 telas no mesmo commit da troca de linguagem esconderia um erro de
+| digitacao no meio de 300 linhas de className.
+|
+| Ficam aqui, apontando para o comportamento NOVO. Sao divida declarada: quando a ultima tela do
+| CMS largar o nome antigo, este bloco sai.
+--------------------------------------------------------------------------- */
+.gc-btn-lime:hover,
+.gc-btn-blue:hover {
+  background: #4b1b91 !important;
+}
+
+.gc-btn-outline-dark:hover,
+.gc-btn-danger-invert:hover {
+  background: #101014 !important;
+  border-color: #101014 !important;
+  color: #c3f526 !important;
+}
+
+.gc-focus-blue:focus,
+.gc-focus-lime:focus,
+.gc-focus-lime-underline:focus {
+  outline: none !important;
+  border-color: #5e28ae !important;
+}
+
+.gc-pick-purple:hover,
+.gc-pick-dark:hover,
+.gc-dropzone:hover {
+  border-color: #5e28ae !important;
+}
+
+.gc-add-lesson:hover,
+.gc-add-module:hover {
+  background: #f5f4fe !important;
+  border-color: #5e28ae !important;
+}
+
+.gc-remove:hover {
+  border-color: #5e28ae !important;
+  color: #5e28ae !important;
+}

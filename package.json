@@ -1,6 +1,6 @@
 {
   "name": "@gymcare/ui",
-  "version": "1.4.0",
+  "version": "1.4.2",
   "description": "Design system de painéis web da Gymcare",
   "type": "module",
   "license": "UNLICENSED",
@@ -17,7 +17,13 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./panel": {
+      "types": "./dist/panel.d.ts",
+      "import": "./dist/panel.js",
+      "require": "./dist/panel.cjs"
+    },
+    "./theme.css": "./dist/theme.css"
   },
   "sideEffects": [
     "**/*.css"
@@ -25,7 +31,7 @@
   "scripts": {
     "build": "npm run build:js && npm run build:css",
     "build:js": "vite build",
-    "build:css": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --minify && node scripts/copy-fonts.mjs",
+    "build:css": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --minify && node scripts/copy-theme.mjs && node scripts/copy-fonts.mjs",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
